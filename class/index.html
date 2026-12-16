@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>425 LASH CLASS · 1:1 프라이빗 속눈썹 아카데미</title>
 <meta name="description" content="425뷰티 수강 전용 안내. 시술도 교육도, 결국은 디테일. 창업반 · 연장 단과반 · 펌 단과반 · 원데이 클래스, 전 과정 1:1 개인 밀착 수업.">
-<meta name="theme-color" content="#262220">
+<meta name="theme-color" content="#FFFDF9">
 <meta property="og:title" content="425 LASH CLASS · 1:1 프라이빗 속눈썹 아카데미">
 <meta property="og:description" content="시술도 교육도, 결국은 디테일. 창업반 · 연장 단과반 · 펌 단과반 · 원데이, 전 과정 1:1 개인 밀착 수업">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
   --ink:#1F1C1A;
   --charcoal:#262220;
   --ink-soft:#4B4441;
-  --muted:#8C837C;
+  --muted:#6B625C;
   --ivory:#FBF7F1;
   --paper:#FFFDF9;
   --beige:#F2EAE0;
@@ -72,99 +72,50 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 
 /* ── hero ────────────────────────────────────────────── */
-.hero{
-  position:relative; background:var(--charcoal); color:#F6F1EA;
-  padding:16px 24px 60px; text-align:center; overflow:hidden;
-}
-.hero::before{
-  content:''; position:absolute; inset:-30% -20% auto -20%; height:150%;
-  background:
-    radial-gradient(52% 40% at 50% 10%, rgba(110,34,51,.6), transparent 70%),
-    radial-gradient(42% 30% at 84% 80%, rgba(192,160,138,.16), transparent 72%);
-  pointer-events:none;
-}
-.hero::after{
-  content:''; position:absolute; inset:0; pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.10) .5px, transparent .5px);
-  background-size:3px 3px; opacity:.35;
-  -webkit-mask-image:linear-gradient(180deg,#000,transparent 72%);
-          mask-image:linear-gradient(180deg,#000,transparent 72%);
-}
-.hero>*{position:relative; z-index:1}
+.hero{background:var(--paper); color:var(--ink); padding:0 22px 30px}
 .hero-top{
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  font-size:9px; letter-spacing:.2em; text-transform:uppercase;
-  color:rgba(246,241,234,.62);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:11px 0 10px; border-bottom:1px solid var(--line-soft);
 }
 .hero-top .back{
   display:inline-flex; align-items:center; gap:5px;
-  letter-spacing:.06em; text-transform:none; font-size:10.5px;
-  color:rgba(246,241,234,.72);
-  border-bottom:1px solid rgba(246,241,234,.24); padding-bottom:2px;
+  font-size:11px; letter-spacing:.01em; color:var(--ink-soft);
 }
-.hero-top .back svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6}
-.hero-top span:last-child{color:var(--rose); letter-spacing:.16em}
-.hero-wordmark{margin:32px auto 20px; text-align:center}
-.hero-wordmark-num{
-  font-family:var(--serif-latin); font-size:54px; font-weight:500; line-height:.95;
-  letter-spacing:.1em; color:#FBF6EE; font-variant-numeric:lining-nums;
+.hero-top .back svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
+.hero-top .meta{font-size:9.5px; letter-spacing:.04em; color:var(--muted); white-space:nowrap}
+.hero-media{margin:16px 0 0; background:var(--beige)}
+.hero-media img{width:100%; height:auto; aspect-ratio:425/222; object-fit:cover; display:block}
+.hero-copy{padding-top:20px}
+.hero-kicker{
+  margin:0 0 7px; font-family:var(--serif-latin); font-size:11.5px; font-weight:600;
+  letter-spacing:.26em; color:var(--burgundy); text-transform:uppercase;
 }
-.hero-wordmark-name{
-  margin-top:5px; font-family:var(--serif-latin); font-size:17px; font-weight:500;
-  letter-spacing:.34em; padding-left:.34em; color:rgba(246,241,234,.94);
-}
-.hero-wordmark-sub{
-  margin-top:9px; font-size:9px; letter-spacing:.24em; padding-left:.24em;
-  color:var(--rose); text-transform:uppercase;
-}
-.hero-rule{
-  display:flex; align-items:center; justify-content:center; gap:10px;
-  margin:0 auto; width:120px;
-}
-.hero-rule i{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(192,160,138,.75))}
-.hero-rule i:last-child{background:linear-gradient(270deg,transparent,rgba(192,160,138,.75))}
-.hero-rule b{width:4px;height:4px;border-radius:50%;background:var(--rose);display:block}
 .hero-slogan{
-  font-family:var(--gothic-kr); font-size:19px; line-height:1.6; font-weight:600;
-  margin:16px 0 9px; letter-spacing:-.02em; color:#FBF6EE;
+  margin:0; font-family:var(--gothic-kr); font-size:21px; line-height:1.5; font-weight:600;
+  letter-spacing:-.03em; color:var(--ink); word-break:keep-all;
 }
 .hero-sub{
-  margin:0 auto; max-width:300px; font-size:11.5px; line-height:1.85;
-  color:rgba(246,241,234,.74); letter-spacing:.005em;
+  margin:8px 0 0; font-size:12px; line-height:1.8; color:var(--muted);
+  letter-spacing:-.01em; word-break:keep-all;
 }
-.hero-en{
-  margin-top:14px; font-family:var(--serif-latin); font-size:10.5px;
-  letter-spacing:.34em; text-transform:uppercase; color:rgba(192,160,138,.92);
+.hero-cta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:20px}
+.btn-book{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:46px; padding:0 22px; border-radius:5px;
+  background:var(--burgundy); color:#FBF3F0;
+  font-size:12.5px; font-weight:600; letter-spacing:.01em;
 }
-.hero-cta{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:24px}
-.btn-cream{
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  padding:12px 24px; border-radius:999px; background:#F7F1E8; color:#2A2523;
-  font-size:12.5px; font-weight:600; letter-spacing:.02em;
-  box-shadow:0 10px 26px rgba(0,0,0,.28);
+.btn-book svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+.btn-line{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:46px; padding:0 20px; border-radius:5px;
+  border:1px solid rgba(31,28,26,.22); background:transparent; color:var(--ink);
+  font-size:12.5px; letter-spacing:.01em;
 }
-.btn-cream:active{transform:translateY(1px)}
-.link-quiet{
-  font-size:11.5px; color:rgba(246,241,234,.8); border-bottom:1px solid rgba(246,241,234,.3); padding-bottom:2px;
-}
-.hero-spec{
-  display:grid; grid-template-columns:repeat(3,1fr);
-  margin:28px 0 0; padding-top:16px;
-  border-top:1px solid rgba(246,241,234,.13);
-}
-.hero-spec div{text-align:center; border-right:1px solid rgba(246,241,234,.09)}
-.hero-spec div:last-child{border-right:0}
-.hero-spec b{
-  display:block; font-family:var(--serif-latin); font-size:19px; font-weight:500;
-  letter-spacing:.05em; color:#FBF6EE;
-}
-.hero-spec span{
-  display:block; margin-top:4px; font-size:8.5px; letter-spacing:.12em;
-  color:rgba(192,160,138,.88); text-transform:uppercase;
-}
+.btn-book:active,.btn-line:active{transform:translateY(1px)}
 
 /* ── body wrap ───────────────────────────────────────── */
-.wrap{position:relative; margin-top:-30px; background:var(--ivory); border-radius:26px 26px 0 0; z-index:2}
+.wrap{position:relative; margin-top:0; background:var(--ivory); z-index:2}
 section{padding:0 22px}
 .sec{padding-top:42px}
 .sec-head{margin-bottom:20px}
@@ -487,33 +438,27 @@ section{padding:0 22px}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
         시술 소개
       </a>
-      <span>@425_lash</span>
+      <span class="meta">@425_lash · 인계동</span>
     </div>
 
-    <div class="hero-wordmark" aria-label="425 Lash Class — 1:1 Private Academy">
-      <div class="hero-wordmark-num">425</div>
-      <div class="hero-wordmark-name">LASH CLASS</div>
-      <div class="hero-wordmark-sub">1:1 Private Academy</div>
+    <div class="hero-media">
+      <img src="../assets/img/hero-class.jpg" width="850" height="444"
+           alt="425 수강생이 모델을 두고 원장님과 1:1로 연장 실습하는 수업 장면"
+           fetchpriority="high" decoding="async">
     </div>
 
-    <div class="hero-rule" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="hero-copy">
+      <p class="hero-kicker">425 Lash Class</p>
+      <h1 class="hero-slogan">시술도 교육도, 결국은 디테일</h1>
+      <p class="hero-sub">속눈썹의 A부터 Z까지<br>원장 1:1 코칭</p>
 
-    <h1 class="hero-slogan">시술도 교육도, 결국은 디테일</h1>
-    <p class="hero-sub">속눈썹의 A부터 Z까지<br>원장 1:1 코칭</p>
-    <p class="hero-en">425 Lash Academy</p>
-
-    <div class="hero-cta">
-      <a class="btn-cream" href="https://pf.kakao.com/_ktrxaG" target="_blank" rel="noopener">
-        수강 상담
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-      </a>
-      <a class="link-quiet" href="#curriculum">커리큘럼 보기</a>
-    </div>
-
-    <div class="hero-spec">
-      <div><b>1:1</b><span>밀착 수업</span></div>
-      <div><b>4</b><span>과정</span></div>
-      <div><b>∞</b><span>피드백</span></div>
+      <div class="hero-cta">
+        <a class="btn-book" href="https://pf.kakao.com/_ktrxaG" target="_blank" rel="noopener">
+          수강 상담
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn-line" href="#curriculum">커리큘럼 보기</a>
+      </div>
     </div>
   </header>
 

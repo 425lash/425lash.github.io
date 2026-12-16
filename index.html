@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>425 beauty · 인계동 프라이빗 속눈썹 스튜디오</title>
 <meta name="description" content="수원 인계동 425뷰티. 시술도 교육도, 결국은 디테일. 100% 예약제 1:1 프라이빗 속눈썹 스튜디오 · 애니메래쉬 · 펌포인트래쉬 · 블랙 클리닉펌.">
-<meta name="theme-color" content="#262220">
+<meta name="theme-color" content="#FFFDF9">
 <meta property="og:title" content="425 beauty · 인계동 프라이빗 속눈썹 스튜디오">
 <meta property="og:description" content="시술도 교육도, 결국은 디테일. 100% 예약제 1:1 프라이빗 속눈썹 스튜디오">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--burgundy);outline-offset:3px}
 
 /* numbers line up: tabular lining figures */
-.hero-wordmark-num,.card-no,.card-price,.menu-row .pr,.chip b,.rating .score,
+.card-no,.card-price,.menu-row .pr,.chip b,.rating .score,
 .cal-head .m,.h-row .t,.day,.sheet-period{
   font-variant-numeric:tabular-nums lining-nums; font-feature-settings:'tnum' 1,'lnum' 1;
 }
@@ -119,77 +119,46 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 
 /* ── hero ────────────────────────────────────────────── */
-.hero{
-  position:relative; background:var(--charcoal); color:#F6F1EA;
-  padding:20px 24px 56px; text-align:center; overflow:hidden;
-}
-.hero::before{
-  content:''; position:absolute; inset:-30% -20% auto -20%; height:150%;
-  background:
-    radial-gradient(52% 40% at 50% 12%, rgba(110,34,51,.55), transparent 70%),
-    radial-gradient(40% 30% at 82% 78%, rgba(192,160,138,.16), transparent 72%);
-  pointer-events:none;
-}
-.hero::after{
-  content:''; position:absolute; inset:0; pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.10) .5px, transparent .5px);
-  background-size:3px 3px; opacity:.35;
-  -webkit-mask-image:linear-gradient(180deg,#000,transparent 72%);
-          mask-image:linear-gradient(180deg,#000,transparent 72%);
-}
-.hero>*{position:relative; z-index:1}
+.hero{background:var(--paper); color:var(--ink); padding:0 20px 34px}
 .hero-top{
-  display:flex; align-items:center; justify-content:space-between;
-  font-size:9px; letter-spacing:.22em; text-transform:uppercase;
-  color:rgba(246,241,234,.78);
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  padding:14px 2px 12px; border-bottom:1px solid var(--line-soft);
 }
-.hero-top span:last-child{color:var(--rose)}
-.hero-brand,.hero-copy{display:block}
-.hero-wordmark{margin:30px auto 22px; text-align:center}
-.hero-wordmark-num{
-  font-family:var(--serif-latin); font-size:52px; font-weight:500; line-height:.95;
-  letter-spacing:.08em; color:#FBF6EE;
+.hero-top .brand{
+  font-family:var(--serif-latin); font-size:13px; font-weight:600;
+  letter-spacing:.24em; color:var(--ink); white-space:nowrap;
 }
-.hero-wordmark-name{
-  margin-top:4px; font-family:var(--serif-latin); font-size:18px; font-weight:500;
-  letter-spacing:.42em; padding-left:.42em; color:rgba(246,241,234,.94);
-}
-.hero-wordmark-sub{
-  margin-top:8px; font-family:var(--sans); font-size:9.5px; font-weight:500; letter-spacing:.28em; padding-left:.28em;
-  color:var(--rose); text-transform:uppercase;
-}
-.hero-rule{
-  display:flex; align-items:center; justify-content:center; gap:10px;
-  margin:0 auto; width:120px;
-}
-.hero-rule i{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(192,160,138,.75))}
-.hero-rule i:last-child{background:linear-gradient(270deg,transparent,rgba(192,160,138,.75))}
-.hero-rule b{width:4px;height:4px;border-radius:50%;background:var(--rose);display:block}
+.hero-top .meta{font-size:10px; letter-spacing:.04em; color:var(--muted); white-space:nowrap}
+.hero-body{display:flex; flex-direction:column}
+.hero-media{order:1; margin:16px 0 0; background:var(--beige)}
+.hero-media img{width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 30%}
+.hero-copy{order:2; padding-top:22px}
 .hero-slogan{
-  font-family:var(--serif-kr); font-size:19px; line-height:1.6; font-weight:400;
-  margin:16px 0 9px; letter-spacing:.01em; color:#FBF6EE; word-break:keep-all;
+  margin:0; font-family:var(--sans); font-size:23px; line-height:1.5; font-weight:600;
+  letter-spacing:-.03em; color:var(--ink); word-break:keep-all;
 }
 .hero-sub{
-  margin:0 auto; max-width:290px; font-size:11.5px; line-height:1.85;
-  color:rgba(246,241,234,.84); letter-spacing:.005em;
+  margin:8px 0 0; font-size:12.5px; line-height:1.75; color:var(--muted);
+  letter-spacing:-.01em; word-break:keep-all;
 }
-.hero-en{
-  margin-top:14px; font-family:var(--serif-latin); font-size:10.5px;
-  letter-spacing:.34em; text-transform:uppercase; color:rgba(192,160,138,.96);
+.hero-cta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:22px}
+.btn-book{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:46px; padding:0 22px; border-radius:5px;
+  background:var(--burgundy); color:#FBF3F0;
+  font-size:12.5px; font-weight:600; letter-spacing:.01em;
 }
-.hero-cta{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:24px}
-.btn-cream{
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  padding:12px 26px; border-radius:var(--r); background:#F7F1E8; color:#2A2523;
-  font-size:12.5px; font-weight:600; letter-spacing:.02em;
+.btn-book svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+.btn-line{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:46px; padding:0 20px; border-radius:5px;
+  border:1px solid rgba(31,28,26,.22); background:transparent; color:var(--ink);
+  font-size:12.5px; letter-spacing:.01em;
 }
-.btn-cream:active{transform:translateY(1px)}
-.link-quiet{
-  font-size:11.5px; color:rgba(246,241,234,.88); border-bottom:1px solid rgba(246,241,234,.48); padding-bottom:2px;
-}
+.btn-book:active,.btn-line:active{transform:translateY(1px)}
 
 /* ── body wrap ───────────────────────────────────────── */
-.wrap{position:relative; margin-top:-30px; background:var(--ivory); border-radius:14px 14px 0 0; z-index:2}
+.wrap{position:relative; margin-top:0; background:var(--ivory); z-index:2}
 section{padding:0 22px}
 .sec{padding-top:42px}
 .sec-head{margin-bottom:20px}
@@ -522,21 +491,26 @@ section{padding:0 22px}
   .evt-banner{padding:12px 24px 12px; font-size:12.5px}
 
   /* hero */
-  .hero{padding:30px 48px 76px}
-  .hero-top{font-size:10px}
-  .hero-grid{display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:56px}
-  .hero-wordmark{margin:0 auto}
-  .hero-wordmark-num{font-size:78px}
-  .hero-wordmark-name{font-size:24px; letter-spacing:.46em; padding-left:.46em; margin-top:6px}
-  .hero-wordmark-sub{font-size:11px; letter-spacing:.3em; padding-left:.3em; margin-top:10px}
-  .hero-rule{width:150px}
-  .hero-copy{text-align:left}
-  .hero-slogan{font-size:30px; line-height:1.5; margin:0 0 12px}
-  .hero-sub{margin:0; max-width:none; font-size:14px; line-height:1.8}
-  .hero-en{margin-top:16px; font-size:11.5px}
-  .hero-cta{justify-content:flex-start; margin-top:30px; gap:18px}
-  .btn-cream{padding:14px 30px; font-size:13.5px}
-  .link-quiet{font-size:12.5px}
+  .hero{padding:0 48px 56px}
+  .hero-top{padding:16px 2px 14px}
+  .hero-top .brand{font-size:15px; letter-spacing:.3em}
+  .hero-top .meta{font-size:11px}
+  .hero-body{
+    display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,0.82fr);
+    gap:64px; align-items:center; padding:26px 0 4px;
+  }
+  .hero-media{order:2; margin:0}
+  .hero-media img{aspect-ratio:4/5; max-height:430px}
+  .hero-copy{
+    order:1; padding-top:0; align-self:stretch;
+    display:flex; flex-direction:column;
+  }
+  .hero-slogan{font-size:46px; line-height:1.34; letter-spacing:-.035em; max-width:8.5em}
+  .hero-sub{font-size:14px; margin-top:14px}
+  .hero-cta{margin-top:auto; gap:10px}
+  .btn-book,.btn-line{height:50px; font-size:13.5px}
+  .btn-book{padding:0 26px}
+  .btn-line{padding:0 24px}
 
   /* 2-column editorial grid: signature|menu · review|hours · location|links */
   .wrap{
@@ -659,11 +633,9 @@ section{padding:0 22px}
 
 /* 768–979: tighter gutters, signature cards stack in one column */
 @media (min-width:768px) and (max-width:979px){
-  .hero{padding:28px 32px 68px}
-  .hero-grid{gap:32px}
-  .hero-wordmark-num{font-size:64px}
-  .hero-wordmark-name{font-size:20px}
-  .hero-slogan{font-size:26px}
+  .hero{padding:0 32px 50px}
+  .hero-body{gap:36px}
+  .hero-slogan{font-size:34px; max-width:8.6em; line-height:1.4}
   .wrap{padding:0 32px; column-gap:32px}
   #sigTrack{grid-template-columns:1fr}
   .card:first-child{grid-column:auto}
@@ -687,31 +659,26 @@ section{padding:0 22px}
   <!-- 히어로 -->
   <header class="hero">
     <div class="hero-top">
-      <span>@425_lash</span>
-      <span>Suwon · Ingye-dong</span>
+      <span class="brand">425 BEAUTY</span>
+      <span class="meta">@425_lash · 인계동</span>
     </div>
 
-    <div class="hero-grid">
-      <div class="hero-brand">
-        <div class="hero-wordmark" aria-label="425 beauty — LASH &amp; PERM">
-          <div class="hero-wordmark-num">425</div>
-          <div class="hero-wordmark-name">BEAUTY</div>
-          <div class="hero-wordmark-sub">LASH &amp; PERM</div>
-        </div>
-        <div class="hero-rule" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="hero-body">
+      <div class="hero-media">
+        <img src="assets/img/hero-lash.jpg" width="1200" height="1500"
+             alt="425뷰티 시술을 마친 눈매" fetchpriority="high" decoding="async">
       </div>
 
       <div class="hero-copy">
         <h1 class="hero-slogan">시술도 교육도, 결국은 디테일</h1>
-        <p class="hero-sub">100% 예약제 1:1 프라이빗 속눈썹 스튜디오</p>
-        <p class="hero-en">Private Lash Studio</p>
+        <p class="hero-sub">100% 예약제 1:1 속눈썹 스튜디오</p>
 
         <div class="hero-cta">
-          <a class="btn-cream" href="https://m.place.naver.com/place/1720226601/ticket" target="_blank" rel="noopener">
+          <a class="btn-book" href="https://m.place.naver.com/place/1720226601/ticket" target="_blank" rel="noopener">
             네이버 예약
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
           </a>
-          <a class="link-quiet" href="https://pf.kakao.com/_ktrxaG" target="_blank" rel="noopener">카톡으로 문의</a>
+          <a class="btn-line" href="https://pf.kakao.com/_ktrxaG" target="_blank" rel="noopener">카톡 문의</a>
         </div>
       </div>
     </div>
