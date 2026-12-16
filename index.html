@@ -130,8 +130,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 .hero-top .meta{font-size:10px; letter-spacing:.04em; color:var(--muted); white-space:nowrap}
 .hero-body{display:flex; flex-direction:column}
-.hero-media{order:1; margin:16px 0 0; background:var(--beige)}
-.hero-media img{width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 30%}
+.hero-media{order:1; margin:16px 0 0; display:flex; justify-content:center}
+.hero-media img{
+  width:100%; height:auto; max-width:100%;
+  background:#fff; border:1px solid var(--line);
+}
 .hero-copy{order:2; padding-top:22px}
 .hero-slogan{
   margin:0; font-family:var(--sans); font-size:23px; line-height:1.5; font-weight:600;
@@ -499,8 +502,8 @@ section{padding:0 22px}
     display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,0.82fr);
     gap:64px; align-items:center; padding:26px 0 4px;
   }
-  .hero-media{order:2; margin:0}
-  .hero-media img{aspect-ratio:4/5; max-height:430px}
+  .hero-media{order:2; margin:0; justify-content:flex-end}
+  .hero-media img{width:auto; max-height:min(66vh,540px)}
   .hero-copy{
     order:1; padding-top:0; align-self:stretch;
     display:flex; flex-direction:column;
@@ -665,8 +668,8 @@ section{padding:0 22px}
 
     <div class="hero-body">
       <div class="hero-media">
-        <img src="assets/img/hero-lash.jpg" width="1200" height="1500"
-             alt="425뷰티 시술을 마친 눈매" fetchpriority="high" decoding="async">
+        <img src="assets/img/hero-lash.jpg" width="1191" height="1684"
+             alt="425뷰티 시술 사진 4컷 포스터 — 425 Black perm" fetchpriority="high" decoding="async">
       </div>
 
       <div class="hero-copy">
