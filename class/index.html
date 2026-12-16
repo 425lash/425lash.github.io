@@ -19,16 +19,16 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face{
-  font-family:'Pretendard'; font-style:normal; font-weight:400; font-display:swap;
-  src:url('../assets/fonts/pretendard-kr-class-400.woff2') format('woff2');
+  font-family:'Noto Sans KR'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('../assets/fonts/noto-sans-kr-400.woff2') format('woff2');
 }
 @font-face{
-  font-family:'Pretendard'; font-style:normal; font-weight:500; font-display:swap;
-  src:url('../assets/fonts/pretendard-kr-class-500.woff2') format('woff2');
+  font-family:'Noto Sans KR'; font-style:normal; font-weight:500; font-display:swap;
+  src:url('../assets/fonts/noto-sans-kr-500.woff2') format('woff2');
 }
 @font-face{
-  font-family:'Pretendard'; font-style:normal; font-weight:600; font-display:swap;
-  src:url('../assets/fonts/pretendard-kr-class-600.woff2') format('woff2');
+  font-family:'Noto Sans KR'; font-style:normal; font-weight:700; font-display:swap;
+  src:url('../assets/fonts/noto-sans-kr-700.woff2') format('woff2');
 }
 
 /* ── tokens ──────────────────────────────────────────── */
@@ -45,8 +45,9 @@
   --rose:#C0A08A;
   --line:rgba(31,28,26,.12);
   --line-soft:rgba(31,28,26,.07);
-  --serif-latin:'Cormorant Garamond','Times New Roman',serif;
-  --gothic-kr:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  --serif-latin:'Cormorant Garamond','Noto Sans KR','Times New Roman',serif;
+  --gothic-kr:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif-kr:var(--gothic-kr);
   --sans:var(--gothic-kr);
 }
 *,*::before,*::after{box-sizing:border-box}
