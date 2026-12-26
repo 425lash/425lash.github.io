@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>425뷰티 홈페이지 제작 가이드 · 외주 없이 직접 만든 1인샵 홈페이지</title>
+<meta name="description" content="코딩 없이 피클이랑 채팅으로 만든 425뷰티 홈페이지 제작 과정을 그대로 정리했어요. 아래 프롬프트를 복사해서 원장님 샵에 맞게 바꿔 써 보세요.">
+<meta name="theme-color" content="#FFFDF9">
+<link rel="canonical" href="https://425lash.github.io/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="425 beauty">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://425lash.github.io/guide/">
+<meta property="og:title" content="425뷰티 홈페이지 제작 가이드 · 외주 없이 직접 만든 1인샵 홈페이지">
+<meta property="og:description" content="코딩 없이 피클이랑 채팅으로 만든 과정을 그대로 정리했어요. 프롬프트를 복사해서 원장님 샵에 맞게 바꿔 써 보세요.">
+<meta property="og:image" content="https://425lash.github.io/assets/img/hero-lash.jpg">
+<meta property="og:image:width" content="1191">
+<meta property="og:image:height" content="1684">
+<meta property="og:image:alt" content="425뷰티 속눈썹 시술 사진">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="425뷰티 홈페이지 제작 가이드 · 외주 없이 직접 만든 1인샵 홈페이지">
+<meta name="twitter:description" content="코딩 없이 피클이랑 채팅으로 만든 과정을 그대로 정리했어요. 프롬프트를 복사해서 원장님 샵에 맞게 바꿔 써 보세요.">
+<meta name="twitter:image" content="https://425lash.github.io/assets/img/hero-lash.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23262220'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='14' fill='%23FBF7F1' text-anchor='middle'%3E425%3C/text%3E%3C/svg%3E">
+<style>
+/* ── fonts ───────────────────────────────────────────── */
+@font-face{
+  font-family:'Cormorant Garamond';
+  src:url('../assets/fonts/cormorant-garamond-latin.woff2') format('woff2');
+  font-weight:300 700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Noto Sans KR'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('../assets/fonts/noto-sans-kr-400.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Noto Sans KR'; font-style:normal; font-weight:500; font-display:swap;
+  src:url('../assets/fonts/noto-sans-kr-500.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Noto Sans KR'; font-style:normal; font-weight:700; font-display:swap;
+  src:url('../assets/fonts/noto-sans-kr-700.woff2') format('woff2');
+}
+
+/* ── tokens (425lash.github.io와 동일) ────────────────── */
+:root{
+  --ink:#1F1C1A;
+  --charcoal:#262220;
+  --ink-soft:#4B4441;
+  --muted:#6B625C;
+  --ivory:#FBF7F1;
+  --paper:#FFFDF9;
+  --beige:#F2EAE0;
+  --burgundy:#6E2233;
+  --burgundy-deep:#551927;
+  --rose:#C0A08A;
+  --rose-ink:#7A5A45;
+  --line:rgba(31,28,26,.14);
+  --line-soft:rgba(31,28,26,.08);
+  --serif-latin:'Cormorant Garamond','Noto Sans KR','Times New Roman',serif;
+  --gothic-kr:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --sans:var(--gothic-kr);
+  --r:8px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--ivory); color:var(--ink);
+  font-family:var(--sans); font-size:14px; line-height:1.65;
+  font-variant-numeric:lining-nums; font-feature-settings:'lnum' 1;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  display:flex; justify-content:center;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px}
+
+.page{
+  width:100%; max-width:500px; min-height:100vh;
+  background:var(--ivory); position:relative; overflow-x:clip;
+}
+@media (min-width:501px){
+  body{background:#EAE4DB}
+  .page{
+    border-left:1px solid var(--line); border-right:1px solid var(--line);
+    box-shadow:0 0 90px rgba(38,34,32,.14);
+  }
+}
+
+/* ── hero ────────────────────────────────────────────── */
+.hero{background:var(--paper); padding:0 22px 30px; border-bottom:1px solid var(--line-soft)}
+.hero-top{
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  padding:16px 0 13px; border-bottom:1px solid var(--line-soft);
+}
+.hero-top .brand{
+  font-family:var(--serif-latin); font-size:14px; font-weight:600;
+  letter-spacing:.26em; color:var(--ink); white-space:nowrap;
+}
+.hero-top .meta{font-size:10.5px; letter-spacing:.03em; color:var(--muted); white-space:nowrap}
+.eyebrow{
+  display:flex; align-items:center; gap:8px; margin:26px 0 0;
+  font-family:var(--serif-latin); font-size:11px; letter-spacing:.3em; font-weight:600;
+  text-transform:uppercase; color:var(--burgundy);
+}
+.eyebrow::after{content:''; flex:1; height:1px; background:var(--line-soft)}
+.hero-title{
+  margin:12px 0 0; font-size:26px; line-height:1.42; font-weight:700;
+  letter-spacing:-.035em; color:var(--ink); word-break:keep-all;
+}
+.hero-sub{
+  margin:12px 0 0; font-size:13px; line-height:1.85; color:var(--ink-soft);
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.site-link{
+  display:inline-flex; align-items:center; gap:7px; height:42px; margin-top:20px;
+  padding:0 16px; border:1px solid rgba(110,34,51,.34); border-radius:5px;
+  background:rgba(110,34,51,.03); color:var(--burgundy);
+  font-size:12.5px; font-weight:500; letter-spacing:.01em;
+}
+.site-link .arw{font-size:13px; line-height:1}
+.site-link:active{transform:translateY(1px)}
+
+/* ── steps ───────────────────────────────────────────── */
+.steps{padding:0 20px}
+.step{padding-top:32px}
+.step + .step{border-top:1px solid var(--line-soft)}
+.step-kicker{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--serif-latin); font-size:12px; letter-spacing:.28em; font-weight:600;
+  text-transform:uppercase; color:var(--burgundy);
+}
+.step-kicker::after{content:''; flex:1; height:1px; background:var(--line-soft)}
+.step-title{
+  margin:9px 0 0; font-size:19px; line-height:1.45; font-weight:700;
+  letter-spacing:-.025em; color:var(--ink); word-break:keep-all;
+}
+.step-desc{
+  margin:8px 0 0; font-size:12.5px; line-height:1.8; color:var(--muted);
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.free-badge{
+  display:inline-flex; align-items:center; gap:6px; margin-top:12px;
+  padding:6px 11px; border:1px solid rgba(110,34,51,.3); border-radius:999px;
+  background:rgba(110,34,51,.045);
+  font-size:11px; font-weight:600; letter-spacing:.01em; color:var(--burgundy);
+}
+.free-badge i{width:5px; height:5px; border-radius:50%; background:var(--burgundy); display:block}
+
+/* ── prompt cards ────────────────────────────────────── */
+.prompt-card{
+  margin-top:14px; background:var(--paper); border:1px solid var(--line);
+  border-radius:var(--r); padding:18px 16px 14px;
+}
+.prompt{
+  margin:0; font-family:var(--sans); font-size:13px; line-height:1.82;
+  color:var(--ink); white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;
+  letter-spacing:-.005em; tab-size:2;
+}
+.copy-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  height:44px; padding:0 18px; border-radius:5px;
+  background:var(--burgundy); color:#FBF3F0;
+  font-size:12.5px; font-weight:600; letter-spacing:.01em;
+  transition:background .2s ease, color .2s ease, border-color .2s ease, transform .1s ease;
+}
+.copy-btn svg{width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.copy-btn:active{transform:translateY(1px)}
+.copy-btn.wide{width:100%; margin-top:16px}
+.copy-btn.is-done{background:var(--charcoal); border-color:var(--charcoal); color:#F6F1EA}
+.copy-btn.sm{
+  flex:none; height:36px; padding:0 11px; border-radius:5px;
+  background:transparent; border:1px solid rgba(110,34,51,.34); color:var(--burgundy);
+  font-size:11.5px; font-weight:500; white-space:nowrap;
+}
+.copy-btn.sm.is-done{background:var(--burgundy); border-color:var(--burgundy); color:#FBF3F0}
+.copy-btn.ghost{
+  width:100%; height:42px; margin-top:10px;
+  background:transparent; border:1px solid var(--line); color:var(--ink-soft);
+  font-weight:500;
+}
+.copy-btn.ghost.is-done{background:var(--charcoal); border-color:var(--charcoal); color:#F6F1EA}
+
+/* ── step 2: tone presets & tip ──────────────────────── */
+.preset-list{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+.preset{
+  display:flex; align-items:center; gap:10px;
+  padding:13px 12px 13px 15px;
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+}
+.preset-text{
+  flex:1; margin:0; font-size:12.5px; line-height:1.7; color:var(--ink);
+  letter-spacing:-.005em; word-break:keep-all;
+}
+.tip{
+  margin-top:16px; padding:16px 16px 15px;
+  background:var(--beige); border-radius:var(--r);
+}
+.tip-title{margin:0 0 8px; font-size:12.5px; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
+.tip ul{list-style:none; margin:0; padding:0}
+.tip li{
+  position:relative; padding-left:12px; font-size:12px; line-height:1.75;
+  color:var(--ink-soft); word-break:keep-all;
+}
+.tip li + li{margin-top:6px}
+.tip li::before{
+  content:''; position:absolute; left:0; top:9px;
+  width:4px; height:4px; border-radius:50%; background:var(--burgundy); opacity:.7;
+}
+
+/* ── step 3: open steps ──────────────────────────────── */
+.open-steps{
+  list-style:none; margin:18px 0 0; padding:2px 16px;
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+}
+.open-steps li{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line-soft)}
+.open-steps li:last-child{border-bottom:0}
+.open-steps .num{
+  flex:0 0 22px; font-family:var(--serif-latin); font-size:17px; font-weight:600;
+  line-height:1.45; letter-spacing:.02em; color:var(--burgundy);
+}
+.open-steps .txt{
+  flex:1; font-size:13px; line-height:1.65; font-weight:500; color:var(--ink);
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.open-steps .txt small{
+  display:block; margin-top:3px; font-size:11.5px; line-height:1.7;
+  font-weight:400; color:var(--muted);
+}
+.step-note{
+  position:relative; margin:14px 0 0; padding:2px 0 2px 12px;
+  font-size:11.5px; line-height:1.75; color:var(--muted); word-break:keep-all;
+}
+.step-note::before{
+  content:''; position:absolute; left:0; top:4px; bottom:4px;
+  width:2px; border-radius:2px; background:var(--rose);
+}
+
+/* ── footer ──────────────────────────────────────────── */
+.footer{
+  margin-top:42px; padding:30px 22px 34px;
+  background:var(--charcoal); color:rgba(246,241,234,.76); text-align:center;
+}
+.footer .mark{
+  font-family:var(--serif-latin); font-size:17px; letter-spacing:.36em;
+  color:#F6F1EA; text-transform:uppercase;
+}
+.footer .mark small{
+  display:block; font-family:var(--sans); font-size:8.5px; letter-spacing:.28em;
+  color:rgba(192,160,138,.95); margin-top:6px;
+}
+.footer .lines{
+  margin:18px 0 0; font-size:11.5px; line-height:1.9;
+  letter-spacing:.005em; word-break:keep-all;
+}
+.footer .ig-link{
+  color:#EBCDBD; border-bottom:1px solid rgba(235,205,189,.55); padding-bottom:1px;
+}
+.footer .copy{
+  margin:16px 0 0; font-size:9px; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(246,241,234,.55);
+}
+
+/* ── toast ───────────────────────────────────────────── */
+.toast{
+  position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
+  z-index:50; transform:translate(-50%, 10px);
+  padding:10px 18px; border-radius:999px;
+  background:var(--charcoal); color:#F6F1EA;
+  font-size:12px; letter-spacing:.01em; white-space:nowrap;
+  box-shadow:0 8px 24px rgba(24,20,18,.22);
+  opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .copy-btn,.toast,.site-link{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 상단 헤더 / 인트로 -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="brand">425 BEAUTY</span>
+      <span class="meta">홈페이지 제작 가이드</span>
+    </div>
+    <p class="eyebrow">Website Guide</p>
+    <h1 class="hero-title">외주 없이 직접 만든<br>1인샵 홈페이지</h1>
+    <p class="hero-sub">코딩 없이 피클이랑 채팅으로 만든 과정을 그대로 정리했어요. 아래 프롬프트를 복사해서 원장님 샵에 맞게 바꿔 써 보세요.</p>
+    <a class="site-link" href="https://425lash.github.io/" target="_blank" rel="noopener">425뷰티 실제 사이트 보기 <span class="arw" aria-hidden="true">→</span></a>
+  </header>
+
+  <main class="steps">
+
+    <!-- STEP 1 -->
+    <section class="step" aria-labelledby="step1-title">
+      <p class="step-kicker">Step 1</p>
+      <h2 class="step-title" id="step1-title">첫 요청 프롬프트</h2>
+      <p class="step-desc">피클에게 이 문장 그대로 복사해서 보내 보세요. 샵 이름과 시술만 바꾸면 바로 시작돼요.</p>
+      <div class="prompt-card">
+<pre class="prompt" id="prompt-step1">우리 샵 인스타랑 플레이스, 카톡 채널에 올라간 정보 한 번씩 훑어 보고, 휴대폰으로 보기 편한 소개 페이지 하나 만들어 줄래?
+
+꼭 들어가야 할 건 이거야:
+- 대표 시술 소개랑 가격·메뉴 안내
+- 실제 손님들 후기
+- 찾아오는 길 (네이버지도·카카오맵 바로 열리게)
+- 쉬는 날 안내, 이번 달 이벤트 팝업
+
+인스타 프로필에 걸었을 때 한눈에 깔끔하게 보이게 해 주고, 돈 안 드는 무료 주소로 바로 열어 볼 수 있게 올려 줘.</pre>
+        <button class="copy-btn wide" type="button" data-copy="prompt-step1" data-done-label="복사됐어요 ✓">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span class="copy-label">복사하기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" aria-labelledby="step2-title">
+      <p class="step-kicker">Step 2</p>
+      <h2 class="step-title" id="step2-title">내 샵 느낌으로 다듬기</h2>
+      <p class="step-desc">원하는 분위기·색감·글꼴이 있으면 아래 문장에서 자유롭게 바꿔 넣으셔도 돼요!</p>
+
+      <ul class="preset-list">
+        <li class="preset">
+          <p class="preset-text" id="tone-1">배경 칙칙한 느낌 빼고, 깨끗한 흰색·아이보리 톤으로 정리해 줘</p>
+          <button class="copy-btn sm" type="button" data-copy="tone-1" data-done-label="복사됨 ✓"><span class="copy-label">복사하기</span></button>
+        </li>
+        <li class="preset">
+          <p class="preset-text" id="tone-2">그림이나 가짜 이미지 말고 내가 올린 실제 시술·샵 사진으로 채워 줘</p>
+          <button class="copy-btn sm" type="button" data-copy="tone-2" data-done-label="복사됨 ✓"><span class="copy-label">복사하기</span></button>
+        </li>
+        <li class="preset">
+          <p class="preset-text" id="tone-3">폰트는 읽기 편하게 노토산스(Noto Sans KR)로 통일해 줘</p>
+          <button class="copy-btn sm" type="button" data-copy="tone-3" data-done-label="복사됨 ✓"><span class="copy-label">복사하기</span></button>
+        </li>
+        <li class="preset">
+          <p class="preset-text" id="tone-4">딱딱한 홍보 말투 빼고, 평소 손님한테 얘기하는 것처럼 담백하게 고쳐 줘</p>
+          <button class="copy-btn sm" type="button" data-copy="tone-4" data-done-label="복사됨 ✓"><span class="copy-label">복사하기</span></button>
+        </li>
+      </ul>
+      <button class="copy-btn ghost" type="button" data-copy="tone-all" data-done-label="복사됐어요 ✓"><span class="copy-label">예시 네 줄 한 번에 복사하기</span></button>
+
+      <aside class="tip" aria-label="수정 팁">
+        <p class="tip-title">💡 수정 팁</p>
+        <ul>
+          <li>원하는 분위기 스크린샷을 먼저 보여 주면 색감과 느낌을 맞추기 훨씬 쉬워요.</li>
+          <li>마음에 든 부분은 “이 부분은 그대로 둬 줘”라고 한 줄 적어 두세요.</li>
+          <li>메뉴·가격·휴무일·이벤트는 올리기 전 꼭 직접 한 번 확인하세요!</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" aria-labelledby="step3-title">
+      <p class="step-kicker">Step 3</p>
+      <h2 class="step-title" id="step3-title">무료 주소로 오픈하기</h2>
+      <p class="step-desc">GitHub Pages(깃허브 페이지스)는 깃허브에서 무료로 제공하는 웹사이트 올리기 서비스예요.</p>
+      <p class="free-badge"><i aria-hidden="true"></i>비용 0원 · 영구 무료 주소</p>
+
+      <ol class="open-steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <span class="txt">GitHub(깃허브) 무료 계정 만들기<small>무료 웹사이트 보관함 같은 곳이에요.</small></span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <span class="txt">피클에 GitHub 연결하기</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <span class="txt">깃허브 무료 주소로 올려 달라고 말하기<small>완성되면 본인아이디.github.io 주소가 생겨요.</small></span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">4</span>
+          <span class="txt">받은 주소를 인스타 프로필 링크에 걸면 끝!</span>
+        </li>
+      </ol>
+      <p class="step-note">매달 이벤트나 사진이 바뀌면 “이 부분만 바꿔 줘” 한 줄로 바로 수정돼요.</p>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" aria-labelledby="step4-title">
+      <p class="step-kicker">Step 4 · 선택</p>
+      <h2 class="step-title" id="step4-title">다른 페이지도 더 붙이고 싶을 때</h2>
+      <p class="step-desc">수업 안내, 자주 묻는 질문(FAQ), 전후 사진 모음처럼 페이지를 더 만들고 싶으면 이렇게 말해 보세요.</p>
+      <div class="prompt-card">
+<pre class="prompt" id="prompt-step4">예약 페이지 말고 수업 안내 페이지도 따로 하나 붙여 줘. 들어가야 할 내용과 사진은 같이 보내 줄게.</pre>
+        <button class="copy-btn wide" type="button" data-copy="prompt-step4" data-done-label="복사됐어요 ✓">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span class="copy-label">복사하기</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="mark">425 Beauty<small>Lash &amp; Perm · Ingye-dong</small></div>
+    <p class="lines">
+      궁금한 점은 인스타 <a class="ig-link" href="https://www.instagram.com/425_lash/" target="_blank" rel="noopener">@425_lash</a> DM으로<br>
+      편하게 남겨 주세요. 따뜻한 연말 보내세요 :)
+    </p>
+    <p class="copy">© 2026 425 beauty</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  function getText(id){
+    if(id === 'tone-all'){
+      return ['tone-1','tone-2','tone-3','tone-4'].map(function(key){
+        var el = document.getElementById(key);
+        return el ? el.textContent.trim() : '';
+      }).join('\n');
+    }
+    var el = document.getElementById(id);
+    if(!el) return '';
+    return el.textContent.replace(/^\n+/, '').replace(/\s+$/, '');
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch(e){}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, done){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){
+        done(true);
+      }, function(){
+        done(fallbackCopy(text));
+      });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  var buttons = document.querySelectorAll('[data-copy]');
+  for(var i = 0; i < buttons.length; i++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var text = getText(btn.getAttribute('data-copy'));
+        var label = btn.querySelector('.copy-label');
+        var original = btn.getAttribute('data-original-label');
+        if(!original){
+          original = label ? label.textContent : '복사하기';
+          btn.setAttribute('data-original-label', original);
+        }
+        var doneLabel = btn.getAttribute('data-done-label') || '복사됐어요 ✓';
+        copyText(text, function(ok){
+          if(ok){
+            showToast('복사됐어요 ✓');
+            btn.classList.add('is-done');
+            if(label) label.textContent = doneLabel;
+            clearTimeout(btn._timer);
+            btn._timer = setTimeout(function(){
+              btn.classList.remove('is-done');
+              if(label) label.textContent = original;
+            }, 1800);
+          } else {
+            showToast('복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
+          }
+        });
+      });
+    })(buttons[i]);
+  }
+})();
+</script>
+</body>
+</html>
