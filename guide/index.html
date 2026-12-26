@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>425뷰티 홈페이지 제작 가이드 · 외주 없이 직접 만든 1인샵 홈페이지</title>
-<meta name="description" content="코딩 없이 피클이랑 채팅으로 만든 425뷰티 홈페이지 제작 과정을 그대로 정리했어요. 아래 프롬프트를 복사해서 원장님 샵에 맞게 바꿔 써 보세요.">
+<title>425뷰티 1인샵 기록 · 혼자 만든 모바일 소개 페이지</title>
+<meta name="description" content="외주 없이 피클과 채팅하면서 만든 425뷰티 소개 페이지 작업 순서를 그대로 적어 봤어요. 아래 문장을 통째로 복사해서 샵 이름만 바꿔 쓰셔도 돼요.">
 <meta name="theme-color" content="#FFFDF9">
 <link rel="canonical" href="https://425lash.github.io/guide/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="425 beauty">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://425lash.github.io/guide/">
-<meta property="og:title" content="425뷰티 홈페이지 제작 가이드 · 외주 없이 직접 만든 1인샵 홈페이지">
-<meta property="og:description" content="코딩 없이 피클이랑 채팅으로 만든 과정을 그대로 정리했어요. 프롬프트를 복사해서 원장님 샵에 맞게 바꿔 써 보세요.">
+<meta property="og:title" content="425뷰티 1인샵 기록 · 혼자 만든 모바일 소개 페이지">
+<meta property="og:description" content="외주 없이 피클과 채팅하면서 만든 425뷰티 소개 페이지 작업 순서를 그대로 적어 봤어요. 아래 문장을 통째로 복사해서 샵 이름만 바꿔 쓰셔도 돼요.">
 <meta property="og:image" content="https://425lash.github.io/assets/img/hero-lash.jpg">
 <meta property="og:image:width" content="1191">
 <meta property="og:image:height" content="1684">
 <meta property="og:image:alt" content="425뷰티 속눈썹 시술 사진">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="425뷰티 홈페이지 제작 가이드 · 외주 없이 직접 만든 1인샵 홈페이지">
-<meta name="twitter:description" content="코딩 없이 피클이랑 채팅으로 만든 과정을 그대로 정리했어요. 프롬프트를 복사해서 원장님 샵에 맞게 바꿔 써 보세요.">
+<meta name="twitter:title" content="425뷰티 1인샵 기록 · 혼자 만든 모바일 소개 페이지">
+<meta name="twitter:description" content="외주 없이 피클과 채팅하면서 만든 425뷰티 소개 페이지 작업 순서를 그대로 적어 봤어요. 아래 문장을 통째로 복사해서 샵 이름만 바꿔 쓰셔도 돼요.">
 <meta name="twitter:image" content="https://425lash.github.io/assets/img/hero-lash.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23262220'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='14' fill='%23FBF7F1' text-anchor='middle'%3E425%3C/text%3E%3C/svg%3E">
 <style>
@@ -124,21 +124,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .site-link:active{transform:translateY(1px)}
 
 /* ── steps ───────────────────────────────────────────── */
-.steps{padding:0 20px}
-.step{padding-top:32px}
-.step + .step{border-top:1px solid var(--line-soft)}
-.step-kicker{
-  display:flex; align-items:center; gap:10px;
-  font-family:var(--serif-latin); font-size:12px; letter-spacing:.28em; font-weight:600;
-  text-transform:uppercase; color:var(--burgundy);
-}
-.step-kicker::after{content:''; flex:1; height:1px; background:var(--line-soft)}
+.steps{padding:0 20px 4px}
+.step:first-child{padding-top:34px}
+.step + .step{margin-top:36px; padding-top:30px; border-top:1px solid var(--line-soft)}
 .step-title{
-  margin:9px 0 0; font-size:19px; line-height:1.45; font-weight:700;
+  display:flex; align-items:baseline; gap:8px; margin:0;
+  font-size:18.5px; line-height:1.45; font-weight:700;
   letter-spacing:-.025em; color:var(--ink); word-break:keep-all;
 }
+.step-title .n{
+  font-family:var(--serif-latin); font-size:21px; font-weight:600;
+  letter-spacing:.02em; color:var(--burgundy);
+}
 .step-desc{
-  margin:8px 0 0; font-size:12.5px; line-height:1.8; color:var(--muted);
+  margin:6px 0 0; font-size:12.5px; line-height:1.8; color:var(--muted);
   letter-spacing:-.01em; word-break:keep-all;
 }
 .free-badge{
@@ -183,7 +182,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 .copy-btn.ghost.is-done{background:var(--charcoal); border-color:var(--charcoal); color:#F6F1EA}
 
-/* ── step 2: tone presets & tip ──────────────────────── */
+/* ── step 2: tone presets & note ─────────────────────── */
 .preset-list{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
 .preset{
   display:flex; align-items:center; gap:10px;
@@ -194,18 +193,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   flex:1; margin:0; font-size:12.5px; line-height:1.7; color:var(--ink);
   letter-spacing:-.005em; word-break:keep-all;
 }
-.tip{
+.fix-box{
   margin-top:16px; padding:16px 16px 15px;
   background:var(--beige); border-radius:var(--r);
 }
-.tip-title{margin:0 0 8px; font-size:12.5px; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
-.tip ul{list-style:none; margin:0; padding:0}
-.tip li{
+.fix-title{
+  display:flex; align-items:center; gap:7px; margin:0 0 9px;
+  font-size:12.5px; font-weight:700; letter-spacing:-.01em; color:var(--ink);
+}
+.fix-title::before{
+  content:''; flex:none; width:3px; height:12px; border-radius:2px; background:var(--burgundy);
+}
+.fix-box ul{list-style:none; margin:0; padding:0}
+.fix-box li{
   position:relative; padding-left:12px; font-size:12px; line-height:1.75;
   color:var(--ink-soft); word-break:keep-all;
 }
-.tip li + li{margin-top:6px}
-.tip li::before{
+.fix-box li + li{margin-top:6px}
+.fix-box li::before{
   content:''; position:absolute; left:0; top:9px;
   width:4px; height:4px; border-radius:50%; background:var(--burgundy); opacity:.7;
 }
@@ -288,31 +293,30 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <header class="hero">
     <div class="hero-top">
       <span class="brand">425 BEAUTY</span>
-      <span class="meta">홈페이지 제작 가이드</span>
+      <span class="meta">1인샵 기록</span>
     </div>
-    <p class="eyebrow">Website Guide</p>
-    <h1 class="hero-title">외주 없이 직접 만든<br>1인샵 홈페이지</h1>
-    <p class="hero-sub">코딩 없이 피클이랑 채팅으로 만든 과정을 그대로 정리했어요. 아래 프롬프트를 복사해서 원장님 샵에 맞게 바꿔 써 보세요.</p>
+    <p class="eyebrow">Making Of</p>
+    <h1 class="hero-title">혼자 만든<br>모바일 소개 페이지</h1>
+    <p class="hero-sub">외주 맡길 생각은 없었고, 코드를 직접 칠 엄두도 안 났어요. 피클이랑 채팅하면서 만든 순서를 그대로 적어 봤습니다. 아래 문장을 통째로 복사해서 샵 이름만 바꿔 쓰셔도 돼요.</p>
     <a class="site-link" href="https://425lash.github.io/" target="_blank" rel="noopener">425뷰티 실제 사이트 보기 <span class="arw" aria-hidden="true">→</span></a>
   </header>
 
   <main class="steps">
 
-    <!-- STEP 1 -->
+    <!-- 1 -->
     <section class="step" aria-labelledby="step1-title">
-      <p class="step-kicker">Step 1</p>
-      <h2 class="step-title" id="step1-title">첫 요청 프롬프트</h2>
-      <p class="step-desc">피클에게 이 문장 그대로 복사해서 보내 보세요. 샵 이름과 시술만 바꾸면 바로 시작돼요.</p>
+      <h2 class="step-title" id="step1-title"><span class="n" aria-hidden="true">1.</span>처음 말 걸기</h2>
+      <p class="step-desc">길게 설명할 필요 없어요. 샵 정보가 어디에 흩어져 있는지만 알려 주고, 챙겼으면 하는 항목을 줄줄이 적으면 됩니다. 아래 문장에서 샵 이름과 메뉴만 바꿔 그대로 보내 보세요.</p>
       <div class="prompt-card">
-<pre class="prompt" id="prompt-step1">우리 샵 인스타랑 플레이스, 카톡 채널에 올라간 정보 한 번씩 훑어 보고, 휴대폰으로 보기 편한 소개 페이지 하나 만들어 줄래?
+<pre class="prompt" id="prompt-step1">우리 샵 정보가 인스타랑 네이버 플레이스, 카톡 채널에 조금씩 흩어져 있어. 한 번에 훑어보고 휴대폰에서 보기 편한 소개 페이지 하나 만들어 줘.
 
-꼭 들어가야 할 건 이거야:
-- 대표 시술 소개랑 가격·메뉴 안내
-- 실제 손님들 후기
+꼭 넣었으면 하는 건 이거야:
+- 대표 시술이랑 가격, 메뉴 안내
+- 손님들이 남긴 진짜 후기
 - 찾아오는 길 (네이버지도·카카오맵 바로 열리게)
-- 쉬는 날 안내, 이번 달 이벤트 팝업
+- 쉬는 날이랑 이번 달 이벤트 안내
 
-인스타 프로필에 걸었을 때 한눈에 깔끔하게 보이게 해 주고, 돈 안 드는 무료 주소로 바로 열어 볼 수 있게 올려 줘.</pre>
+인스타 프로필 링크로 들어오면 첫 화면부터 깔끔하게 보였으면 좋겠어. 돈 안 드는 무료 주소로 올려서 바로 열어 볼 수 있게 해 줘.</pre>
         <button class="copy-btn wide" type="button" data-copy="prompt-step1" data-done-label="복사됐어요 ✓">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
           <span class="copy-label">복사하기</span>
@@ -320,77 +324,74 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       </div>
     </section>
 
-    <!-- STEP 2 -->
+    <!-- 2 -->
     <section class="step" aria-labelledby="step2-title">
-      <p class="step-kicker">Step 2</p>
-      <h2 class="step-title" id="step2-title">내 샵 느낌으로 다듬기</h2>
-      <p class="step-desc">원하는 분위기·색감·글꼴이 있으면 아래 문장에서 자유롭게 바꿔 넣으셔도 돼요!</p>
+      <h2 class="step-title" id="step2-title"><span class="n" aria-hidden="true">2.</span>분위기 맞추기</h2>
+      <p class="step-desc">첫 결과물은 보통 밋밋해요. 마음에 안 드는 곳을 하나씩 짚어 주면 그때마다 다듬어 줍니다. 아래는 실제로 여러 번 고쳐 쓴 문장이에요. 필요한 것만 골라 보내세요.</p>
 
       <ul class="preset-list">
         <li class="preset">
-          <p class="preset-text" id="tone-1">배경 칙칙한 느낌 빼고, 깨끗한 흰색·아이보리 톤으로 정리해 줘</p>
+          <p class="preset-text" id="tone-1">화면이 좀 어둡고 무거워 보여. 배경은 아이보리 쪽으로 밝게 깔고 포인트 색만 진한 와인색으로 남겨 줘</p>
           <button class="copy-btn sm" type="button" data-copy="tone-1" data-done-label="복사됨 ✓"><span class="copy-label">복사하기</span></button>
         </li>
         <li class="preset">
-          <p class="preset-text" id="tone-2">그림이나 가짜 이미지 말고 내가 올린 실제 시술·샵 사진으로 채워 줘</p>
+          <p class="preset-text" id="tone-2">빈 곳에 그림 그려 넣지 말고, 내가 보내 준 시술 사진이랑 샵 사진으로만 채워 줘</p>
           <button class="copy-btn sm" type="button" data-copy="tone-2" data-done-label="복사됨 ✓"><span class="copy-label">복사하기</span></button>
         </li>
         <li class="preset">
-          <p class="preset-text" id="tone-3">폰트는 읽기 편하게 노토산스(Noto Sans KR)로 통일해 줘</p>
+          <p class="preset-text" id="tone-3">글자는 전부 노토산스(Noto Sans KR) 하나로 맞춰 줘. 제목이랑 본문 크기 차이도 줄이고</p>
           <button class="copy-btn sm" type="button" data-copy="tone-3" data-done-label="복사됨 ✓"><span class="copy-label">복사하기</span></button>
         </li>
         <li class="preset">
-          <p class="preset-text" id="tone-4">딱딱한 홍보 말투 빼고, 평소 손님한테 얘기하는 것처럼 담백하게 고쳐 줘</p>
+          <p class="preset-text" id="tone-4">소개 문구가 너무 광고 같아. 손님한테 말하듯이 평소 쓰는 말로 다시 써 줘</p>
           <button class="copy-btn sm" type="button" data-copy="tone-4" data-done-label="복사됨 ✓"><span class="copy-label">복사하기</span></button>
         </li>
       </ul>
-      <button class="copy-btn ghost" type="button" data-copy="tone-all" data-done-label="복사됐어요 ✓"><span class="copy-label">예시 네 줄 한 번에 복사하기</span></button>
+      <button class="copy-btn ghost" type="button" data-copy="tone-all" data-done-label="복사됐어요 ✓"><span class="copy-label">예시 네 문장 한 번에 복사</span></button>
 
-      <aside class="tip" aria-label="수정 팁">
-        <p class="tip-title">💡 수정 팁</p>
+      <aside class="fix-box" aria-label="425뷰티에서 실제로 고친 포인트">
+        <p class="fix-title">425뷰티에서 실제로 고친 포인트</p>
         <ul>
-          <li>원하는 분위기 스크린샷을 먼저 보여 주면 색감과 느낌을 맞추기 훨씬 쉬워요.</li>
-          <li>마음에 든 부분은 “이 부분은 그대로 둬 줘”라고 한 줄 적어 두세요.</li>
-          <li>메뉴·가격·휴무일·이벤트는 올리기 전 꼭 직접 한 번 확인하세요!</li>
+          <li>AI 티 나는 어두운 그라데이션이나 점선 장식은 처음부터 빼 달라고 했어요. 나중에 걷어내는 것보다 훨씬 빨라요.</li>
+          <li>글씨는 전부 노토산스(Noto Sans KR)로 맞추고, 제목과 본문 크기 차이도 크게 두지 않았어요.</li>
+          <li>가격·휴무일·이벤트는 올리기 전에 원장님이 직접 한 번 더 대조했어요. 손님한테 가장 민감한 부분이니까요.</li>
         </ul>
       </aside>
     </section>
 
-    <!-- STEP 3 -->
+    <!-- 3 -->
     <section class="step" aria-labelledby="step3-title">
-      <p class="step-kicker">Step 3</p>
-      <h2 class="step-title" id="step3-title">무료 주소로 오픈하기</h2>
-      <p class="step-desc">GitHub Pages(깃허브 페이지스)는 깃허브에서 무료로 제공하는 웹사이트 올리기 서비스예요.</p>
+      <h2 class="step-title" id="step3-title"><span class="n" aria-hidden="true">3.</span>무료 주소로 열기</h2>
+      <p class="step-desc">GitHub(깃허브)는 코드를 보관하는 무료 서비스예요. 그 안의 GitHub Pages(깃허브 페이지스) 기능을 쓰면 도메인 비용 없이 계속 쓸 수 있는 주소가 생깁니다.</p>
       <p class="free-badge"><i aria-hidden="true"></i>비용 0원 · 영구 무료 주소</p>
 
       <ol class="open-steps">
         <li>
           <span class="num" aria-hidden="true">1</span>
-          <span class="txt">GitHub(깃허브) 무료 계정 만들기<small>무료 웹사이트 보관함 같은 곳이에요.</small></span>
+          <span class="txt">GitHub(깃허브) 계정 만들기<small>무료 플랜이면 충분해요. 이메일 주소만 있으면 5분 안에 끝나고, 카드 정보는 넣지 않아도 돼요.</small></span>
         </li>
         <li>
           <span class="num" aria-hidden="true">2</span>
-          <span class="txt">피클에 GitHub 연결하기</span>
+          <span class="txt">피클에 GitHub 연결하기<small>처음 한 번만 연결해 두면, 그다음부터는 피클이 대신 올려 줍니다.</small></span>
         </li>
         <li>
           <span class="num" aria-hidden="true">3</span>
-          <span class="txt">깃허브 무료 주소로 올려 달라고 말하기<small>완성되면 본인아이디.github.io 주소가 생겨요.</small></span>
+          <span class="txt">무료 주소 받기<small>피클에 “깃허브 무료 주소로 올려 줘”라고 말하면 본인아이디.github.io 주소가 만들어져요.</small></span>
         </li>
         <li>
           <span class="num" aria-hidden="true">4</span>
-          <span class="txt">받은 주소를 인스타 프로필 링크에 걸면 끝!</span>
+          <span class="txt">인스타 프로필에 주소 걸기<small>인스타그램 프로필 편집의 링크 칸에 넣으면 끝이에요. 블로그나 카톡 채널 프로필에도 같은 주소를 넣을 수 있어요.</small></span>
         </li>
       </ol>
-      <p class="step-note">매달 이벤트나 사진이 바뀌면 “이 부분만 바꿔 줘” 한 줄로 바로 수정돼요.</p>
+      <p class="step-note">이벤트나 사진이 바뀌면 “이 부분만 바꿔 줘” 한 줄이면 돼요. 처음부터 다시 만들 필요 없습니다.</p>
     </section>
 
-    <!-- STEP 4 -->
+    <!-- 4 -->
     <section class="step" aria-labelledby="step4-title">
-      <p class="step-kicker">Step 4 · 선택</p>
-      <h2 class="step-title" id="step4-title">다른 페이지도 더 붙이고 싶을 때</h2>
-      <p class="step-desc">수업 안내, 자주 묻는 질문(FAQ), 전후 사진 모음처럼 페이지를 더 만들고 싶으면 이렇게 말해 보세요.</p>
+      <h2 class="step-title" id="step4-title"><span class="n" aria-hidden="true">4.</span>페이지 더 붙일 때</h2>
+      <p class="step-desc">한 페이지가 잘 열리면 다음은 페이지를 늘릴 차례예요. 수강 안내, 자주 묻는 질문(FAQ), 시술 전후 사진 모음처럼 따로 보여 주고 싶은 게 생기면 이렇게 말해 보세요.</p>
       <div class="prompt-card">
-<pre class="prompt" id="prompt-step4">예약 페이지 말고 수업 안내 페이지도 따로 하나 붙여 줘. 들어가야 할 내용과 사진은 같이 보내 줄게.</pre>
+<pre class="prompt" id="prompt-step4">지금 페이지는 그대로 두고 수강 안내 페이지를 하나 더 붙여 줘. 주소는 따로 생기게 하고, 첫 페이지에서도 바로 들어갈 수 있게 해 줘. 넣을 내용이랑 사진은 정리해서 보내 줄게.</pre>
         <button class="copy-btn wide" type="button" data-copy="prompt-step4" data-done-label="복사됐어요 ✓">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
           <span class="copy-label">복사하기</span>
